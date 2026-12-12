@@ -1,0 +1,24 @@
+# Builds and checks every effect on each pull request (tools/build_index.py: it builds, runs in the emulator of the
+# pedal's processor, plays the test recording sanely, stays under the cost limit, and a changed effect has a higher
+# version than the published beta). The module files are kept as an artifact, to try on a pedal before merging.
+name: Check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+      - name: Build and check every effect
+        run: python3 tools/build_index.py --out dist --previous https://jackmechem.github.io/open-stomp-effects/beta/index.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: modules
+          path: dist/
