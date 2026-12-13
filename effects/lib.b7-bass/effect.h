@@ -7,7 +7,11 @@
  *   Drive     an op-amp's gain, 12 to 48 dB, into a hard-kneed clip (clipping diodes), then a low-pass at 6 kHz
  *             that keeps the fizz in hand. The drive side is levelled (a table over Drive, measured on the test
  *             recording), so Blend crossfades between two sides about as loud as each other
- *   Blend     the clean side against the drive side
+ *   Blend     the clean side against the drive side, above 100 Hz. Both are split there by a Linkwitz-Riley
+ *             crossover (4th order; the drive side gets the same high-pass, so the two stay in phase): below it the
+ *             bass always plays clean, at any Blend. The clean parts add up flat (only a phase turn around 100 Hz,
+ *             not heard). Version 1 crossfaded the whole range, and the drive side's lows, turned in phase by
+ *             Grunt's high-pass, cancelled the clean lows: -7 dB at 40-80 Hz with Blend at noon
  *   EQ        on the mix, as on the original: Bass +-12 dB (a shelf at 80 Hz), Lo Mid +-12 dB at 500 Hz, Hi Mid
  *             +-12 dB at 1.5 kHz, Treble +-12 dB (a shelf at 5 kHz)
  *   Level     the output, -15 to +15 dB; at noon, with the EQ flat, about as loud as the block switched off
@@ -18,7 +22,8 @@
 #include "os/osfx.h"
 
 struct B7Bass : os::Effect<B7Bass> {
-    static constexpr os::Info info = os::Info{"B7 Bass", os::Kind::Drive}.id("lib.b7-bass").author("Open Stomp");
+    static constexpr os::Info info =
+        os::Info{"B7 Bass", os::Kind::Drive}.id("lib.b7-bass").author("Open Stomp").version(2);
     static constexpr const char *GRUNT[3] = {"Cut", "Flat", "Fat"};
     os::Knob level{"Level", 0.0f, 1.0f, 0.5f};
     os::Knob blend{"Blend", 0.0f, 1.0f, 0.5f, os::Unit::Percent};
@@ -29,6 +34,7 @@ struct B7Bass : os::Effect<B7Bass> {
     os::Knob hi_mid{"Hi Mid", -12.0f, 12.0f, 0.0f, os::Unit::dB};
     os::Knob treble{"Treble", -12.0f, 12.0f, 0.0f, os::Unit::dB};
 
+    static constexpr float SPLIT_HZ = 100.0f;                /* (below it the bass always plays clean) */
     /* dB to add to the drive side at Drive 0, 1/4, 1/2, 3/4, 1 (per Grunt), so that it is about as loud as the
      * clean side */
     static constexpr float LOUDNESS[3][5] = {{-10.49f, -16.26f, -19.36f, -20.89f, -21.62f},
@@ -72,12 +78,22 @@ struct B7Bass : os::Effect<B7Bass> {
     };
 
     os::Biquad grunt_hp, grunt_fat, drive_lp, eq_bass, eq_lo, eq_hi, eq_treble;
+    os::Biquad lo1, lo2, hi1, hi2, drive_hi1, drive_hi2;       /* (the split) */
     Oversample up;
     os::DcBlock dc;
     os::Smooth gain, wet, out;
     int at = -1;
 
-    void init(os::Host &) { drive_lp.lowpass(6000.0f, 0.70710678f, fs()); }
+    void init(os::Host &)
+    {
+        drive_lp.lowpass(6000.0f, 0.70710678f, fs());
+        lo1.lowpass(SPLIT_HZ, 0.70710678f, fs());              /* (Linkwitz-Riley: two Butterworths each) */
+        lo2.lowpass(SPLIT_HZ, 0.70710678f, fs());
+        hi1.highpass(SPLIT_HZ, 0.70710678f, fs());
+        hi2.highpass(SPLIT_HZ, 0.70710678f, fs());
+        drive_hi1.highpass(SPLIT_HZ, 0.70710678f, fs());
+        drive_hi2.highpass(SPLIT_HZ, 0.70710678f, fs());
+    }
     void knobs_changed()
     {
         int g = grunt.index();
@@ -105,7 +121,9 @@ struct B7Bass : os::Effect<B7Bass> {
         for (int i = 0; i < n; i++) {
             float f = frac(i), b = ramp(blend, i);
             float d = drive_lp.tick(dc.tick(w[i])) * wet.at(f);
-            float m = x[i] + (d - x[i]) * b;
+            float l = lo2.tick(lo1.tick(x[i])), h = hi2.tick(hi1.tick(x[i]));   /* (the clean bass, split) */
+            d = drive_hi2.tick(drive_hi1.tick(d));            /* (the drive above the split, in phase with h) */
+            float m = l + h + (d - h) * b;
             y[i] = eq_treble.tick(eq_hi.tick(eq_lo.tick(eq_bass.tick(m)))) * out.at(f);
         }
     }
