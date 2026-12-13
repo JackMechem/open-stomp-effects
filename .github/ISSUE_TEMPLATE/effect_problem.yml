@@ -1,0 +1,27 @@
+name: Problem with an effect
+description: An effect from this library sounds wrong, is too loud, crackles or doesn't work
+labels: [bug]
+body:
+  - type: input
+    id: effect
+    attributes:
+      label: Effect and version
+      description: As the Modules page shows it.
+      placeholder: "Ring Modulator, version 1"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you heard or saw, and the knob settings. A short recording helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Pedal and firmware
+      description: On the pedal, Settings > Info.
+      placeholder: "Dual Stomp Lite, 1.1.0 build 92"
+    validations:
+      required: true
