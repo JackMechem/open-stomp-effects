@@ -1,0 +1,27 @@
+name: Effect idea
+description: An effect you'd like to see in the library
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it do?
+      description: What it sounds like and what its knobs would be. Pedals or plugins it's like are useful.
+    validations:
+      required: true
+  - type: dropdown
+    id: block
+    attributes:
+      label: Which block?
+      options:
+        - OD/FX
+        - Mod
+        - Delay
+        - Reverb
+        - Not sure
+  - type: checkboxes
+    id: write
+    attributes:
+      label: Writing it
+      options:
+        - label: I'd like to write it myself (see CONTRIBUTING.md)
