@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/JackMechem/open-stomp-firmware/discussions
+    about: Questions about writing effects, or an idea to talk over first.
+  - name: Firmware problems
+    url: https://github.com/JackMechem/open-stomp-firmware/issues
+    about: The pedal itself, or the effects that come with the firmware.
+  - name: Installing effects from Open Stomp Manager
+    url: https://github.com/JackMechem/open-stomp-manager/issues
+    about: The Modules page and the Available list.
