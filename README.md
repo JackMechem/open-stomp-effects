@@ -21,8 +21,11 @@ tools/test_signal.py      the guitar-like test recording the checks play through
 
 | Effect | Block | Modeled on |
 |---|---|---|
+| [Aggro](effects/lib.aggro/README.md) (bass) | OD/FX | Aguilar Agro |
+| [AO Bass](effects/lib.ao-bass/README.md) (bass) | OD/FX | Darkglass Alpha·Omega |
 | [Auto Swell](effects/lib.auto-swell/README.md) | OD/FX | Open Stomp original: every note fades in, as if played with the volume knob |
-| [B7 Bass](effects/lib.b7-bass/README.md) | OD/FX | Darkglass Microtubes B7K |
+| [B7 Bass](effects/lib.b7-bass/README.md) (bass) | OD/FX | Darkglass Microtubes B7K |
+| [Bass Muff](effects/lib.bass-muff/README.md) (bass) | OD/FX | Electro-Harmonix Bass Big Muff Pi |
 | [BD2](effects/lib.bd2/README.md) | OD/FX | Boss BD-2 Blues Driver |
 | [Bender II](effects/lib.bender-ii/README.md) | OD/FX | Sola Sound Tone Bender MkII |
 | [Bit Crusher](effects/lib.bit-crusher/README.md) | OD/FX | Open Stomp original: fewer bits and a lower sample rate, lo-fi grit |
@@ -31,20 +34,44 @@ tools/test_signal.py      the guitar-like test recording the checks play through
 | [Chainsaw](effects/lib.chainsaw/README.md) | OD/FX | Boss HM-2 Heavy Metal, Color Mix full up |
 | [Cocked Wah](effects/lib.cocked-wah/README.md) | OD/FX | Dunlop Cry Baby |
 | [Dist Plus](effects/lib.dist-plus/README.md) | OD/FX | MXR Distortion+ |
+| [Duality](effects/lib.duality/README.md) (bass) | OD/FX | Darkglass Duality Fuzz |
+| [EB Comp](effects/lib.eb-comp/README.md) (bass) | OD/FX | EBS MultiComp |
+| [EB Drive](effects/lib.eb-drive/README.md) (bass) | OD/FX | EBS MultiDrive |
 | [Fuzz Fact](effects/lib.fuzz-fact/README.md) | OD/FX | ZVEX Fuzz Factory |
+| [GEB7](effects/lib.geb7/README.md) (bass) | OD/FX | Boss GEB-7 Bass Equalizer |
+| [Hammer Pre](effects/lib.hammer-pre/README.md) (bass) | OD/FX | Aguilar Tone Hammer |
+| [Harm Boost](effects/lib.harm-boost/README.md) (bass) | OD/FX | Darkglass Harmonic Booster |
+| [Hyper Comp](effects/lib.hyper-comp/README.md) (bass) | OD/FX | Darkglass Hyper Luminal |
 | [Klone](effects/lib.klone/README.md) | OD/FX | Klon Centaur |
+| [LMB3](effects/lib.lmb3/README.md) (bass) | OD/FX | Boss LMB-3 Bass Limiter Enhancer |
+| [M80 DI](effects/lib.m80-di/README.md) (bass) | OD/FX | MXR M80 Bass D.I.+ |
+| [M87 Comp](effects/lib.m87-comp/README.md) (bass) | OD/FX | MXR M87 Bass Compressor |
+| [Micro Syn](effects/lib.micro-syn/README.md) (bass) | OD/FX | Electro-Harmonix Bass Micro Synth |
 | [MT2](effects/lib.mt2/README.md) | OD/FX | Boss MT-2 Metal Zone |
 | [Muff](effects/lib.muff/README.md) | OD/FX | Electro-Harmonix Big Muff Pi |
+| [Multiplexer](effects/lib.multiplexer/README.md) (bass) | OD/FX | Electro-Harmonix Octave Multiplexer |
+| [Mutron](effects/lib.mutron/README.md) (bass) | OD/FX | Musitronics Mu-Tron III |
 | [OC Drive](effects/lib.oc-drive/README.md) | OD/FX | Fulltone OCD |
 | [OC2](effects/lib.oc2/README.md) | OD/FX | Boss OC-2 Octave |
+| [Octave Dlx](effects/lib.octave-dlx/README.md) (bass) | OD/FX | MXR M288 Bass Octave Deluxe |
 | [Octavio](effects/lib.octavio/README.md) | OD/FX | Roger Mayer Octavia |
+| [ODB3](effects/lib.odb3/README.md) (bass) | OD/FX | Boss ODB-3 Bass OverDrive |
 | [Range Boost](effects/lib.range-boost/README.md) | OD/FX | Dallas Rangemaster |
+| [Ratt2](effects/lib.ratt2/README.md) | OD/FX | Pro Co RAT 2 |
+| [SA Bass](effects/lib.sa-bass/README.md) (bass) | OD/FX | Tech 21 SansAmp Bass Driver DI |
 | [SA Pre](effects/lib.sa-pre/README.md) | OD/FX | Tech 21 SansAmp GT2 |
+| [SVT Pre](effects/lib.svt-pre/README.md) (bass) | OD/FX | Ampeg SCR-DI |
+| [SYB5](effects/lib.syb5/README.md) (bass) | OD/FX | Boss SYB-5 Bass Synthesizer |
 | [Talker](effects/lib.talker/README.md) | OD/FX | Electro-Harmonix Talking Machine |
 | [Tim Drive](effects/lib.tim-drive/README.md) | OD/FX | Paul Cochrane Timmy |
+| [Twin Filter](effects/lib.twin-filter/README.md) (bass) | OD/FX | Aguilar Filter Twin |
+| [VMT Bass](effects/lib.vmt-bass/README.md) (bass) | OD/FX | Darkglass Vintage Microtubes |
+| [VT Bass](effects/lib.vt-bass/README.md) (bass) | OD/FX | Tech 21 SansAmp VT Bass |
 | [Whammo](effects/lib.whammo/README.md) | OD/FX | DigiTech Whammy |
+| [Woolly](effects/lib.woolly/README.md) (bass) | OD/FX | ZVEX Wooly Mammoth |
 | [Auto Pan](effects/lib.auto-pan/README.md) | Mod, stereo | Boss PN-2 Tremolo/Pan |
 | [CE1](effects/lib.ce1/README.md) | Mod, stereo | Boss CE-1 Chorus Ensemble |
+| [CEB3](effects/lib.ceb3/README.md) (bass) | Mod, stereo | Boss CEB-3 Bass Chorus |
 | [Dimension](effects/lib.dimension/README.md) | Mod, stereo | Boss DC-2 Dimension C |
 | [Doubletrack](effects/lib.doubletrack/README.md) | Mod, stereo | Strymon Deco |
 | [Dual Phase](effects/lib.dual-phase/README.md) | Mod, stereo | Mu-Tron Bi-Phase |
@@ -69,6 +96,8 @@ tools/test_signal.py      the guitar-like test recording the checks play through
 | [Freeze](effects/lib.freeze/README.md) | Reverb, stereo | EHX Freeze and the Superego's auto mode |
 | [Gate Verb](effects/lib.gate-verb/README.md) | Reverb, stereo | Strymon BigSky's Nonlinear reverb |
 | [Slo](effects/lib.slo/README.md) | Reverb, stereo | Walrus Audio Slö |
+
+(bass): made for bass guitar, voiced and level-matched on bass, and keeping its low end.
 
 Most of them are modeled on well-known pedals. Their names only hint at the originals, as the stock SORAN
 firmware's do; each effect's README says which pedal it is modeled on. Product names are trademarks of their
