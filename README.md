@@ -19,11 +19,61 @@ tools/build_index.py      builds and checks every effect, writes dist/<id>-<vers
 tools/test_signal.py      the guitar-like test recording the checks play through each effect
 ```
 
-| Effect | Block | What it does |
+| Effect | Block | Modeled on |
 |---|---|---|
-| [Auto Swell](effects/lib.auto-swell/README.md) | OD/FX | Fades every note in, as if played with the volume knob |
-| [Bit Crusher](effects/lib.bit-crusher/README.md) | OD/FX | Fewer bits and a lower sample rate: lo-fi grit |
-| [Ring Modulator](effects/lib.ring-modulator/README.md) | Mod | The guitar multiplied by a sine wave: bells and clangs (stereo) |
+| [Auto Swell](effects/lib.auto-swell/README.md) | OD/FX | Open Stomp original: every note fades in, as if played with the volume knob |
+| [B7 Bass](effects/lib.b7-bass/README.md) | OD/FX | Darkglass Microtubes B7K |
+| [BD2](effects/lib.bd2/README.md) | OD/FX | Boss BD-2 Blues Driver |
+| [Bender II](effects/lib.bender-ii/README.md) | OD/FX | Sola Sound Tone Bender MkII |
+| [Bit Crusher](effects/lib.bit-crusher/README.md) | OD/FX | Open Stomp original: fewer bits and a lower sample rate, lo-fi grit |
+| [Breaker](effects/lib.breaker/README.md) | OD/FX | Marshall Bluesbreaker pedal |
+| [Cali Comp](effects/lib.cali-comp/README.md) | OD/FX | Origin Effects Cali76 |
+| [Chainsaw](effects/lib.chainsaw/README.md) | OD/FX | Boss HM-2 Heavy Metal, Color Mix full up |
+| [Cocked Wah](effects/lib.cocked-wah/README.md) | OD/FX | Dunlop Cry Baby |
+| [Dist Plus](effects/lib.dist-plus/README.md) | OD/FX | MXR Distortion+ |
+| [Fuzz Fact](effects/lib.fuzz-fact/README.md) | OD/FX | ZVEX Fuzz Factory |
+| [Klone](effects/lib.klone/README.md) | OD/FX | Klon Centaur |
+| [MT2](effects/lib.mt2/README.md) | OD/FX | Boss MT-2 Metal Zone |
+| [Muff](effects/lib.muff/README.md) | OD/FX | Electro-Harmonix Big Muff Pi |
+| [OC Drive](effects/lib.oc-drive/README.md) | OD/FX | Fulltone OCD |
+| [OC2](effects/lib.oc2/README.md) | OD/FX | Boss OC-2 Octave |
+| [Octavio](effects/lib.octavio/README.md) | OD/FX | Roger Mayer Octavia |
+| [Range Boost](effects/lib.range-boost/README.md) | OD/FX | Dallas Rangemaster |
+| [SA Pre](effects/lib.sa-pre/README.md) | OD/FX | Tech 21 SansAmp GT2 |
+| [Talker](effects/lib.talker/README.md) | OD/FX | Electro-Harmonix Talking Machine |
+| [Tim Drive](effects/lib.tim-drive/README.md) | OD/FX | Paul Cochrane Timmy |
+| [Whammo](effects/lib.whammo/README.md) | OD/FX | DigiTech Whammy |
+| [Auto Pan](effects/lib.auto-pan/README.md) | Mod, stereo | Boss PN-2 Tremolo/Pan |
+| [CE1](effects/lib.ce1/README.md) | Mod, stereo | Boss CE-1 Chorus Ensemble |
+| [Dimension](effects/lib.dimension/README.md) | Mod, stereo | Boss DC-2 Dimension C |
+| [Doubletrack](effects/lib.doubletrack/README.md) | Mod, stereo | Strymon Deco |
+| [Dual Phase](effects/lib.dual-phase/README.md) | Mod, stereo | Mu-Tron Bi-Phase |
+| [Freq Shifter](effects/lib.freq-shifter/README.md) | Mod, stereo | Bode Frequency Shifter |
+| [Harmonic Trem](effects/lib.harmonic-trem/README.md) | Mod, stereo | The harmonic tremolo of Fender brownface amps |
+| [Ladder Filter](effects/lib.ladder-filter/README.md) | Mod, stereo | Moog Moogerfooger MF-101 Lowpass Filter |
+| [Mistress](effects/lib.mistress/README.md) | Mod, stereo | Electro-Harmonix Electric Mistress |
+| [Ring Modulator](effects/lib.ring-modulator/README.md) | Mod, stereo | Open Stomp original: the guitar multiplied by a sine wave, bells and clangs |
+| [Slicer](effects/lib.slicer/README.md) | Mod, stereo | Boss SL-2 Slicer |
+| [Step Filter](effects/lib.step-filter/README.md) | Mod, stereo | Moog Moogerfooger MF-105 MuRF |
+| [Worn Tape](effects/lib.worn-tape/README.md) | Mod, stereo | Chase Bliss Warped Vinyl and Generation Loss |
+| [Drum Echo](effects/lib.drum-echo/README.md) | Delay, stereo | Binson Echorec |
+| [Duck Delay](effects/lib.duck-delay/README.md) | Delay, stereo | TC Electronic 2290 dynamic delay |
+| [Ice Echo](effects/lib.ice-echo/README.md) | Delay, stereo | Strymon TimeLine's Ice mode |
+| [Multi Tap](effects/lib.multi-tap/README.md) | Delay, stereo | Strymon TimeLine's Pattern mode |
+| [Ping Pong](effects/lib.ping-pong/README.md) | Delay, stereo | Strymon TimeLine's Dual mode |
+| [RE201](effects/lib.re201/README.md) | Delay, stereo | Roland RE-201 Space Echo |
+| [Swell Echo](effects/lib.swell-echo/README.md) | Delay, stereo | Line 6 DL4's Auto-Volume Echo |
+| [Bloom](effects/lib.bloom/README.md) | Reverb, stereo | Strymon BigSky's Bloom reverb |
+| [Cloud](effects/lib.cloud/README.md) | Reverb, stereo | Strymon BigSky's Cloud reverb |
+| [Flange Verb](effects/lib.flange-verb/README.md) | Reverb, stereo | EHX Holy Grail's Flerb setting |
+| [Freeze](effects/lib.freeze/README.md) | Reverb, stereo | EHX Freeze and the Superego's auto mode |
+| [Gate Verb](effects/lib.gate-verb/README.md) | Reverb, stereo | Strymon BigSky's Nonlinear reverb |
+| [Slo](effects/lib.slo/README.md) | Reverb, stereo | Walrus Audio Slö |
+
+Most of them are modeled on well-known pedals. Their names only hint at the originals, as the stock SORAN
+firmware's do; each effect's README says which pedal it is modeled on. Product names are trademarks of their
+owners, used only to say which pedal an effect was modeled on; this project isn't affiliated with or endorsed by
+any of them. The effects are written from scratch; nothing of the originals (code, firmware or recordings) is copied.
 
 ## Adding an Effect
 
@@ -81,6 +131,8 @@ tell versions apart by that number alone. Keep its id: presets find an effect by
 - **Sound.** A maintainer listens to it before merging. Keep the output near the input's level at the default
   settings, and the default settings useful.
 - **No copies of the firmware's own effects.** They come with the firmware already.
+- **Names.** An effect modeled on a pedal gets a name that hints at it (`Klone`, `Muff`), not the maker's brand or
+  the exact product name; its README names the original ("Modeled on the ...").
 
 ## Releases
 
