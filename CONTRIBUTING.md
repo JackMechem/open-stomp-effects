@@ -1,8 +1,8 @@
 # Contributing to the Open Stomp effects library
 
 Thanks for wanting to add an effect! Anyone can: an effect needs only a merged pull request here, with no firmware or
-Manager release. Once it's merged it shows up in Open Stomp Manager under **Modules > Available** (on the Beta update
-channel right away, on Stable with the next release of this library).
+Manager release. Once it's merged it shows up in Open Stomp Manager on the **Modules** page's **Library** tab (on the
+Beta channel right away, on Stable with the next release of this library).
 
 ## The short version
 

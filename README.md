@@ -4,8 +4,8 @@ Effects for pedals running the [Open Stomp firmware](https://github.com/JackMech
 come with the firmware. Each one is a single C++ header written with the firmware's
 [effect SDK](https://github.com/JackMechem/open-stomp-firmware/tree/main/firmware/sdk). CI builds them into module
 files (`.osfx`) and publishes them with an index, and
-[Open Stomp Manager](https://github.com/JackMechem/open-stomp-manager) lists them on its Modules page, under
-Available, to install with one click.
+[Open Stomp Manager](https://github.com/JackMechem/open-stomp-manager) lists them on its Modules page, on the
+Library tab, to install with one click.
 
 A new effect needs only a merged pull request here: no firmware or Manager release.
 
@@ -172,15 +172,15 @@ CI publishes two indexes on GitHub Pages:
 | Beta | `main`, on every merge | https://jackmechem.github.io/open-stomp-effects/beta/index.json |
 | Stable | the newest release tag | https://jackmechem.github.io/open-stomp-effects/stable/index.json |
 
-The Manager reads the one for its update channel (Settings > About > Updates). A release is a tag named after the
+The Manager's Library tab reads the one for its **Library channel**: **Follow the Manager** (the Manager's update
+channel, Settings > About > Updates; the default), **Stable** or **Beta**. A release is a tag named after the
 day, `vYYYY.MM.DD` (`v2027.01.15`; a second one that day: `v2027.01.15.2`), on a commit of `main`:
 
 ```sh
 git tag v2027.01.15 && git push origin v2027.01.15
 ```
 
-Every deploy builds both channels again from their sources, so a stable index always matches its tag. Until the
-first tag the stable index lists no effects.
+Every deploy builds both channels again from their sources, so a stable index always matches its tag.
 
 The Manager ships with a copy of the stable index and its files, made when the Manager is built, for installing
 without a network.
