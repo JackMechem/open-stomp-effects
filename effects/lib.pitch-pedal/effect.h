@@ -14,12 +14,8 @@
 
 struct PitchPedal : os::Effect<PitchPedal> {
     static constexpr os::Info info = os::Info{"Pitch Pedal", os::Kind::Drive}.id("lib.pitch-pedal").author("Open Stomp");
-    static constexpr const char *SEMIS[49] = {"-24", "-23", "-22", "-21", "-20", "-19", "-18", "-17", "-16", "-15", "-14", "-13", "-12",
-                                              "-11", "-10", "-9", "-8", "-7", "-6", "-5", "-4", "-3", "-2", "-1", "0", "+1",
-                                              "+2", "+3", "+4", "+5", "+6", "+7", "+8", "+9", "+10", "+11", "+12", "+13", "+14",
-                                              "+15", "+16", "+17", "+18", "+19", "+20", "+21", "+22", "+23", "+24"};
-    os::Knob heel{"Heel", SEMIS, 49, 24};
-    os::Knob toe{"Toe", SEMIS, 49, 36};
+    os::Knob heel{"Heel", -24.0f, 24.0f, 0.0f, os::Unit::Semitones, os::Taper::Linear, os::Glide::None};
+    os::Knob toe{"Toe", -24.0f, 24.0f, 12.0f, os::Unit::Semitones, os::Taper::Linear, os::Glide::None};
     os::Knob pedal{"Pedal", 0.0f, 1.0f, 1.0f, os::Unit::Percent, os::Taper::Linear, os::Glide::None};
     os::Knob glide_ms{"Glide", 10.0f, 2000.0f, 40.0f, os::Unit::ms, os::Taper::Log};
     os::Knob mix{"Mix", 0.0f, 1.0f, 1.0f, os::Unit::Percent};
@@ -28,13 +24,15 @@ struct PitchPedal : os::Effect<PitchPedal> {
     os::Smooth dry, wet;
     float pos = 0.0f;                                          /* where the bend is: 0 heel, 1 toe */
 
+    static float whole(float v) { return (float)((int)(v + 100.5f) - 100); }   /* (the nearest semitone) */
+
     void init(os::Host &h) { ps.init(h, fs()); }
     void reset() { ps.reset(); dry.reset(); wet.reset(); pos = 0.0f; }
     void block()
     {
         float most = (float)n() * 1000.0f / (glide_ms * fs()), to = pedal - pos;
         pos += to > most ? most : to < -most ? -most : to;
-        float h = (float)(heel.index() - 24), st = h + ((float)(toe.index() - 24) - h) * pos;
+        float h = whole(heel), st = h + (whole(toe) - h) * pos;
         ps.set(st == 0.0f ? 1.0f : os::exp2(st * (1.0f / 12.0f)));
         float m = mix > 0.995f ? 1.0f : (float)mix, a = os::abs(st) * 4.0f;   /* (under a quarter of a semitone: toward dry) */
         if (m < 1.0f && a < 1.0f) m *= a;
