@@ -2,6 +2,9 @@
 # vYYYY.MM.DD.N), each an index.json and its module files. Every run builds both again from their sources, so a push
 # to main leaves stable as its tag made it, and a new tag leaves beta as main is.
 #
+# GitHub Pages names a deployment after its commit: a tag on a commit that main already published deploys "with success"
+# but the site stays as it was (v2026.12.23). The next commit on main then publishes the new stable too.
+#
 # Needs, once, in the repository's settings: Pages > Build and deployment > Source: GitHub Actions; and under
 # Environments > github-pages > Deployment branches and tags, the tag pattern v* besides main (a tag push deploys).
 name: Publish

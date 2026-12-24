@@ -14,7 +14,7 @@ A new effect needs only a merged pull request here: no firmware or Manager relea
 ```
 effects/<id>/effect.h     the effect (one OS_EFFECT)
 effects/<id>/README.md    its name as the title, a one-paragraph description (the Manager shows it), its knobs
-FIRMWARE_REF              the open-stomp-firmware tag the effects are built with (its SDK and tools/osfx.py)
+FIRMWARE_REF              the open-stomp-firmware tag or commit the effects are built with (its SDK and tools/osfx.py)
 tools/build_index.py      builds and checks every effect, writes dist/<id>-<version>.osfx and dist/index.json
 tools/test_signal.py      the guitar-like test recording the checks play through each effect
 ```
