@@ -33,4 +33,4 @@ and controls; EHX does not publish its algorithms, so each type is built the cla
 crossovers, what the three modes do for each type (EHX describes them for Trem and in general as the envelope
 controlling rate or depth) and what Color does are this model's own. The pedal's momentary mode and tap tempo are not
 modeled, and Mix, which the pedal keeps in a submenu, is a knob here. Seven knobs, because the build script allows no
-more. Cost: not yet measured. Level: not matched between types.
+more. Cost: about 4,400 (Trem) to 7,900 (Phase) instructions a block. Level: not matched between types.
