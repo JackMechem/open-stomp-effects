@@ -81,6 +81,7 @@ tools/test_signal.py      the guitar-like test recording the checks play through
 | [Harmonic Trem](effects/lib.harmonic-trem/README.md) | Mod, stereo | The harmonic tremolo of Fender brownface amps |
 | [Ladder Filter](effects/lib.ladder-filter/README.md) | Mod, stereo | Moog Moogerfooger MF-101 Lowpass Filter |
 | [Mistress](effects/lib.mistress/README.md) | Mod, stereo | Electro-Harmonix Electric Mistress |
+| [Mod Onety 1](effects/buckstab.mod11/README.md) | Mod, stereo | Electro-Harmonix Mod 11 |
 | [Ring Modulator](effects/lib.ring-modulator/README.md) | Mod, stereo | Open Stomp original: the guitar multiplied by a sine wave, bells and clangs |
 | [Slicer](effects/lib.slicer/README.md) | Mod, stereo | Boss SL-2 Slicer |
 | [Step Filter](effects/lib.step-filter/README.md) | Mod, stereo | Moog Moogerfooger MF-105 MuRF |
