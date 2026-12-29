@@ -20,4 +20,4 @@ A versatile clean boost inspired by the JHS Prestige, from subtle buffer-like pr
 |`0.75`|Push downstream amp/drive|+18 dB|
 |`1.00`|Maximum boost|+27 dB|
 
-OD/FX block, mono. Independent digital approximation of the JHS Prestige; floating-point processing with no heap or libm, and single-state input/presence filters. About 6,400 insturctions a block and about 1% of the DSP.
+OD/FX block, mono. Independent digital approximation of the JHS Prestige; floating-point processing with no heap or libm, and single-state input/presence filters. About 1,300 insturctions a block and about 1% of the DSP.
