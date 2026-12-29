@@ -59,7 +59,7 @@ inline float gainFromKnob(float k) {
 
 struct Prestige : os::Effect<Prestige> {
     static constexpr os::Info info =
-        os::Info{"Prestige", os::Kind::Drive}.id("buckstab.prestige").author("Open Stomp");
+        os::Info{"Prestige", os::Kind::Drive}.id("buckstab.prestige").author("buckstab");
 
     // The hardware has a single VOLUME control.
     os::Knob volume{"Volume", 0.0f, 1.0f, 0.25f, os::Unit::Percent};
